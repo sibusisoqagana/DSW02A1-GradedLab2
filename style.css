@@ -1,0 +1,57 @@
+* {
+  font-family: "Comic Sans MS", cursive;
+  box-sizing: border-box;
+}
+
+div, span {
+  border: 2px solid black;
+}
+
+div:first-of-type {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+}
+
+/* B C D row */
+/* I first used this and the borders didn't meet nicely */
+/* div:first-of-type > div:nth-child(2) { gap: 10px; } */
+div:first-of-type > div:nth-child(2) {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;          /* It keepd borders touching */
+  padding: 0;      /* I had padding: 4px here, that made little gaps */
+  margin: 0;
+}
+
+div.class {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  /* I tried flex here first,butI got weird heights */
+  /* display: flex; justify-content: space-between; */
+}
+
+/* A and F must be yellow and both are class="id" */
+.id {
+  background: yellow;
+}
+
+span.class {
+  font-style: italic;
+}
+
+span {
+  display: block;
+  padding: 3px;
+  line-height: 1.1;
+}
+
+#H {
+  width: 33.333%;
+  margin: 4px auto;   
+  text-align: right;
+  padding: 8px;
+  /* I tried this, but it's not a flex box so it did nothing */
+  /* justify-content: center; */
+}
